@@ -1,0 +1,49 @@
+version: '3.9'
+
+services:
+
+  # ── App ─────────────────────────────────────────────────────────────────────
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      MONGO_URI: mongodb://mongo:27017/fixbeforefail
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      LIBRETRANSLATE_URL: http://libretranslate:5000
+      LIBRETRANSLATE_KEY: ""
+    depends_on:
+      mongo:
+        condition: service_healthy
+      libretranslate:
+        condition: service_started
+    restart: unless-stopped
+
+  # ── MongoDB ──────────────────────────────────────────────────────────────────
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ── LibreTranslate (free, self-hosted) ───────────────────────────────────────
+  libretranslate:
+    image: libretranslate/libretranslate:latest
+    ports:
+      - "5000:5000"
+    environment:
+      LT_LOAD_ONLY: "en,hi,bn,te,mr,ta,gu,kn,ml,pa,or,ur"   # load only needed langs
+      LT_DISABLE_WEB_UI: "false"
+    restart: unless-stopped
+
+volumes:
+  mongo_data:

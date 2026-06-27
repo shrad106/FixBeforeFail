@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FixBeforeFail – India Civic Issue Reporter</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1B2D;--navy-light:#1A2E47;--teal:#0D9488;--teal-light:#14B8A9;--amber:#F59E0B;--amber-light:#FCD34D;--red:#EF4444;--slate:#F1F5F9;--slate-mid:#CBD5E1;--text:#1E293B;--text-muted:#64748B;--white:#FFFFFF;--card-shadow:0 4px 24px rgba(15,27,45,0.10);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--slate);color:var(--text);min-height:100vh;}
+nav{background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:64px;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,0.3);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{width:36px;height:36px;background:var(--amber);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.nav-logo-text{font-family:'Sora',sans-serif;font-weight:800;font-size:1.2rem;color:var(--white);letter-spacing:-0.5px;}
+.nav-logo-text span{color:var(--amber);}
+.nav-links{display:flex;gap:24px;align-items:center;}
+.nav-links a{color:var(--slate-mid);text-decoration:none;font-size:0.875rem;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:var(--white);}
+.nav-track-btn{background:var(--teal);color:white;border:none;padding:8px 20px;border-radius:8px;font-size:0.875rem;font-weight:600;cursor:pointer;transition:background 0.2s;}
+.nav-track-btn:hover{background:var(--teal-light);}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 60%,#0D3349 100%);padding:72px 32px 64px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(13,148,136,0.18) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(245,158,11,0.12) 0%,transparent 50%);pointer-events:none;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);color:var(--amber-light);font-size:0.78rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:24px;}
+.hero h1{font-family:'Sora',sans-serif;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;color:var(--white);line-height:1.1;letter-spacing:-1px;margin-bottom:20px;}
+.hero h1 span{color:var(--amber);}
+.hero-sub{color:#94A3B8;font-size:1.1rem;max-width:580px;margin:0 auto 40px;line-height:1.7;}
+.hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--amber);color:var(--navy);font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;padding:14px 32px;border-radius:10px;border:none;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 16px rgba(245,158,11,0.4);}
+.btn-primary:hover{background:var(--amber-light);transform:translateY(-1px);}
+.btn-secondary{background:transparent;color:var(--white);font-family:'Sora',sans-serif;font-weight:600;font-size:1rem;padding:14px 32px;border-radius:10px;border:2px solid rgba(255,255,255,0.25);cursor:pointer;transition:all 0.2s;}
+.btn-secondary:hover{border-color:rgba(255,255,255,0.6);}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:56px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-num{font-family:'Sora',sans-serif;font-size:1.8rem;font-weight:800;color:var(--white);}
+.stat-label{font-size:0.8rem;color:#64748B;margin-top:2px;text-transform:uppercase;letter-spacing:1px;}
+.section-label{font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+.state-section{background:var(--white);padding:48px 32px;border-bottom:1px solid var(--slate);}
+.state-inner{max-width:1100px;margin:0 auto;}
+.state-inner h2{font-family:'Sora',sans-serif;font-size:1.6rem;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.state-inner p{color:var(--text-muted);font-size:0.9rem;margin-bottom:24px;}
+.state-row{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;}
+.state-row .form-group{flex:1;min-width:200px;margin-bottom:0;}
+.state-banner{display:none;margin-top:20px;background:linear-gradient(135deg,#0F1B2D,#1A2E47);border-radius:14px;padding:20px 24px;color:white;}
+.state-banner.visible{display:block;animation:fadeUp 0.3s ease;}
+.state-banner h3{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;color:var(--amber);margin-bottom:8px;}
+.state-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px;}
+.sib label{font-size:0.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#64748B;}
+.sib p{font-size:0.88rem;color:#CBD5E1;margin-top:2px;}
+.categories-section{padding:64px 32px;max-width:1100px;margin:0 auto;}
+.categories-section h2{font-family:'Sora',sans-serif;font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.categories-section .sub{color:var(--text-muted);margin-bottom:40px;}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
+.cat-card{background:var(--white);border-radius:16px;padding:28px 24px;box-shadow:var(--card-shadow);cursor:pointer;border:2px solid transparent;transition:all 0.22s;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;}
+.cat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--color,var(--teal));transform:scaleX(0);transition:transform 0.22s;transform-origin:left;}
+.cat-card:hover{border-color:var(--color,var(--teal));transform:translateY(-3px);box-shadow:0 8px 32px rgba(15,27,45,0.15);}
+.cat-card:hover::after,.cat-card.active::after{transform:scaleX(1);}
+.cat-card.active{border-color:var(--color,var(--teal));background:#F0FDFA;}
+.cat-icon{font-size:2.4rem;}
+.cat-name{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;color:var(--navy);}
+.cat-dept{font-size:0.78rem;color:var(--text-muted);line-height:1.5;}
+.cat-badge{display:inline-block;font-size:0.7rem;font-weight:600;padding:3px 10px;border-radius:100px;background:rgba(13,148,136,0.1);color:var(--teal);}
+.flow-section{background:var(--white);padding:64px 32px;}
+.flow-inner{max-width:1000px;margin:0 auto;}
+.flow-steps{display:flex;gap:0;margin-bottom:40px;overflow-x:auto;}
+.step-item{display:flex;flex-direction:column;align-items:center;flex:1;min-width:90px;position:relative;}
+.step-item:not(:last-child)::after{content:'';position:absolute;top:18px;left:60%;width:80%;height:2px;background:var(--slate-mid);z-index:0;}
+.step-item.done:not(:last-child)::after{background:var(--teal);}
+.step-circle{width:36px;height:36px;border-radius:50%;border:2px solid var(--slate-mid);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:var(--text-muted);background:var(--white);z-index:1;position:relative;transition:all 0.3s;}
+.step-item.active .step-circle,.step-item.done .step-circle{border-color:var(--teal);background:var(--teal);color:white;}
+.step-label{font-size:0.7rem;font-weight:600;color:var(--text-muted);margin-top:8px;text-align:center;}
+.step-item.active .step-label{color:var(--teal);}
+.panel{display:none;animation:fadeUp 0.3s ease;}
+.panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-size:0.85rem;font-weight:600;color:var(--navy);margin-bottom:8px;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border-radius:10px;border:1.5px solid var(--slate-mid);font-family:'Inter',sans-serif;font-size:0.95rem;color:var(--text);background:var(--slate);transition:border-color 0.2s;outline:none;resize:vertical;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--teal);background:white;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+@media(max-width:640px){.form-row,.form-row-3{grid-template-columns:1fr;}}
+.ai-card{background:linear-gradient(135deg,#0F1B2D 0%,#1A2E47 100%);border-radius:16px;padding:32px;margin-top:24px;position:relative;overflow:hidden;}
+.ai-card::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(13,148,136,0.25) 0%,transparent 70%);}
+.ai-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(13,148,136,0.2);border:1px solid rgba(13,148,136,0.4);color:#5EEAD4;font-size:0.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:16px;}
+.ai-dot{width:7px;height:7px;border-radius:50%;background:var(--teal-light);animation:pulse 1.4s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.ai-card h3{font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:700;color:white;margin-bottom:16px;}
+.ai-complaint-text{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:20px;color:#CBD5E1;font-size:0.92rem;line-height:1.8;min-height:120px;font-family:'Inter',sans-serif;white-space:pre-wrap;}
+.ai-actions{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;}
+.ai-btn{padding:9px 20px;border-radius:8px;font-size:0.85rem;font-weight:600;border:none;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif;}
+.ai-btn-teal{background:var(--teal);color:white;}
+.ai-btn-teal:hover{background:var(--teal-light);}
+.ai-btn-ghost{background:rgba(255,255,255,0.08);color:#94A3B8;border:1px solid rgba(255,255,255,0.15);}
+.ai-btn-ghost:hover{background:rgba(255,255,255,0.14);color:white;}
+.dept-box{background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:12px;padding:20px 24px;margin-top:20px;}
+.dept-box h4{font-family:'Sora',sans-serif;font-weight:700;color:#166534;font-size:0.95rem;margin-bottom:8px;}
+.dept-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+.dept-info-item label{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#166534;}
+.dept-info-item p{font-size:0.88rem;color:#15803D;font-weight:500;}
+.national-box{background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:12px;padding:16px 20px;margin-top:12px;}
+.national-box h4{font-family:'Sora',sans-serif;font-weight:700;color:#1E40AF;font-size:0.88rem;margin-bottom:8px;}
+.national-box p{font-size:0.85rem;color:#1D4ED8;line-height:1.7;}
+.process-list{display:flex;flex-direction:column;gap:16px;margin-top:24px;}
+.process-step{display:flex;gap:16px;align-items:flex-start;padding:18px;background:var(--slate);border-radius:12px;}
+.ps-num{width:32px;height:32px;border-radius:50%;background:var(--navy);color:white;font-family:'Sora',sans-serif;font-weight:700;font-size:0.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ps-content h4{font-family:'Sora',sans-serif;font-weight:700;font-size:0.95rem;color:var(--navy);margin-bottom:4px;}
+.ps-content p{font-size:0.85rem;color:var(--text-muted);line-height:1.6;}
+.ps-content a{color:var(--teal);font-weight:600;text-decoration:none;}
+.lang-chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;}
+.lang-chip{padding:7px 18px;border-radius:100px;background:var(--slate);border:1.5px solid var(--slate-mid);font-size:0.82rem;font-weight:600;cursor:pointer;transition:all 0.2s;color:var(--text);}
+.lang-chip:hover,.lang-chip.active{background:var(--teal);color:white;border-color:var(--teal);}
+.translated-box{background:#FFF7ED;border:1.5px solid #FED7AA;border-radius:12px;padding:20px;min-height:80px;font-size:0.92rem;color:#92400E;line-height:1.8;margin-top:8px;white-space:pre-wrap;}
+.tracking-section{padding:64px 32px;max-width:900px;margin:0 auto;}
+.tracking-section h2{font-family:'Sora',sans-serif;font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.track-input-row{display:flex;gap:12px;margin:24px 0;}
+.track-input-row input{flex:1;padding:13px 18px;border-radius:10px;border:1.5px solid var(--slate-mid);font-family:'Inter',sans-serif;font-size:0.95rem;outline:none;}
+.track-input-row input:focus{border-color:var(--teal);}
+.track-btn{background:var(--navy);color:white;padding:13px 28px;border-radius:10px;border:none;font-family:'Sora',sans-serif;font-weight:700;cursor:pointer;white-space:nowrap;}
+.track-result{background:white;border-radius:16px;padding:28px;box-shadow:var(--card-shadow);display:none;}
+.track-result.visible{display:block;animation:fadeUp 0.3s ease;}
+.track-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;gap:12px;flex-wrap:wrap;}
+.track-id{font-size:0.8rem;color:var(--text-muted);}
+.track-title{font-family:'Sora',sans-serif;font-weight:700;font-size:1.1rem;color:var(--navy);}
+.status-badge{padding:6px 16px;border-radius:100px;font-size:0.8rem;font-weight:700;}
+.status-pending{background:#FEF9C3;color:#854D0E;}
+.status-progress{background:#DBEAFE;color:#1E40AF;}
+.status-resolved{background:#DCFCE7;color:#166534;}
+.timeline{display:flex;flex-direction:column;gap:0;}
+.tl-item{display:flex;gap:16px;padding-bottom:24px;position:relative;}
+.tl-item:not(:last-child) .tl-line{position:absolute;left:11px;top:24px;width:2px;height:calc(100% - 8px);background:var(--slate-mid);}
+.tl-dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--slate-mid);background:white;flex-shrink:0;z-index:1;}
+.tl-dot.done{background:var(--teal);border-color:var(--teal);}
+.tl-dot.active{background:var(--amber);border-color:var(--amber);}
+.tl-content h4{font-weight:600;font-size:0.9rem;color:var(--navy);}
+.tl-content p{font-size:0.82rem;color:var(--text-muted);margin-top:2px;}
+.portals-section{background:var(--navy);padding:64px 32px;}
+.portals-inner{max-width:1100px;margin:0 auto;}
+.portals-inner h2{font-family:'Sora',sans-serif;font-size:1.8rem;font-weight:700;color:white;margin-bottom:8px;}
+.portals-inner p{color:#64748B;margin-bottom:36px;font-size:0.9rem;}
+.portals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+.portal-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:20px;transition:all 0.2s;cursor:pointer;}
+.portal-card:hover{background:rgba(255,255,255,0.1);border-color:var(--teal);}
+.portal-card .picon{font-size:1.8rem;margin-bottom:10px;}
+.portal-card h4{font-family:'Sora',sans-serif;font-weight:700;font-size:0.95rem;color:white;margin-bottom:4px;}
+.portal-card p{font-size:0.8rem;color:#64748B;line-height:1.5;}
+.portal-card .plink{font-size:0.78rem;color:var(--teal);margin-top:8px;display:block;}
+.mt-4{margin-top:16px;}
+.flex-end{display:flex;justify-content:flex-end;gap:12px;margin-top:24px;}
+.btn-nav{padding:11px 24px;border-radius:9px;font-family:'Sora',sans-serif;font-weight:600;font-size:0.9rem;border:none;cursor:pointer;transition:all 0.2s;}
+.btn-nav-back{background:var(--slate);color:var(--text);}
+.btn-nav-next{background:var(--teal);color:white;}
+.btn-nav-next:hover{background:var(--teal-light);}
+.btn-nav-submit{background:var(--amber);color:var(--navy);}
+.btn-nav-submit:hover{background:var(--amber-light);}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;margin-right:6px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.success-banner{background:#DCFCE7;border:1.5px solid #86EFAC;border-radius:12px;padding:24px;text-align:center;display:none;}
+.success-banner.visible{display:block;animation:fadeUp 0.4s ease;}
+.success-banner h3{font-family:'Sora',sans-serif;font-weight:800;color:#166534;font-size:1.3rem;margin-bottom:8px;}
+.success-banner p{color:#15803D;font-size:0.9rem;}
+.complaint-id{font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:800;color:var(--teal);margin:12px 0;}
+.error-msg{background:#FEE2E2;border:1.5px solid #FCA5A5;border-radius:10px;padding:12px 16px;color:#991B1B;font-size:0.88rem;margin-top:12px;display:none;}
+.error-msg.visible{display:block;}
+/* API key notice */
+
+footer{background:var(--navy);color:#64748B;text-align:center;padding:32px 20px;font-size:0.82rem;border-top:1px solid rgba(255,255,255,0.06);}
+footer span{color:var(--amber);}
+@media(max-width:650px){nav{padding:0 16px;}.nav-links{display:none;}.hero{padding:48px 20px;}.categories-section,.flow-section,.tracking-section,.portals-section,.state-section{padding:40px 16px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">🛠️</div>
+    <div class="nav-logo-text">Fix<span>Before</span>Fail</div>
+  </a>
+  <div class="nav-links">
+    <a href="#state-select">My State</a>
+    <a href="#report">Report Issue</a>
+    <a href="#track">Track Status</a>
+    <a href="#portals">National Portals</a>
+    <button class="nav-track-btn" onclick="scrollToId('track')">Track Complaint</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">🇮🇳 National Civic Issue Reporting Portal — All States & UTs</div>
+  <h1>Fix It Before <span>It Fails</span><br>For Every Indian City.</h1>
+  <p class="hero-sub">Report potholes, pipeline leaks, broken streetlights, garbage overflow & traffic issues. AI drafts your complaint, routes it to the right department, and tracks resolution.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="scrollToId('state-select')">🗺️ Select My State</button>
+    <button class="btn-secondary" onclick="scrollToId('track')">📍 Track My Complaint</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">36</div><div class="stat-label">States & UTs</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Issue Categories</div></div>
+    <div class="stat"><div class="stat-num">AI</div><div class="stat-label">Auto Draft</div></div>
+    <div class="stat"><div class="stat-num">22+</div><div class="stat-label">Languages</div></div>
+  </div>
+</section>
+
+<!-- STATE SELECTOR -->
+<section id="state-select" class="state-section">
+  <div class="state-inner">
+    <div class="section-label">Location Setup</div>
+    <h2>Select Your State & City</h2>
+    <p>We'll show you the exact department, helpline, and complaint portal for your area.</p>
+    <div class="state-row">
+      <div class="form-group">
+        <label>State / Union Territory *</label>
+        <select id="state-select-input" onchange="syncStateToForm()">
+          <option value="">-- Select State / UT --</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>City / District</label>
+        <input type="text" id="city-input" placeholder="e.g. Chennai, Pune, Lucknow..." />
+      </div>
+      <div>
+        <button class="btn-primary" style="padding:12px 28px;margin-bottom:20px;" onclick="showStateDepts()">Show Departments →</button>
+      </div>
+    </div>
+    <div class="state-banner" id="state-banner">
+      <h3 id="state-banner-title"></h3>
+      <div class="state-info-grid" id="state-info-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" class="categories-section">
+  <div class="section-label">Issue Categories</div>
+  <h2>What do you want to report?</h2>
+  <p class="sub">Select an issue — we auto-route to the right state department with helplines and an AI-drafted complaint.</p>
+  <div class="category-grid">
+    <div class="cat-card" style="--color:#EF4444" onclick="selectCategory('pothole')" id="cat-pothole">
+      <div class="cat-icon">🕳️</div><div class="cat-name">Potholes & Road Damage</div>
+      <div class="cat-dept">State PWD / Municipal Corporation / NHAI</div>
+      <div class="cat-badge">Road Dept</div>
+    </div>
+    <div class="cat-card" style="--color:#3B82F6" onclick="selectCategory('water')" id="cat-water">
+      <div class="cat-icon">💧</div><div class="cat-name">Water Pipeline Issues</div>
+      <div class="cat-dept">State Water Board / Jal Jeevan Mission</div>
+      <div class="cat-badge">Water Board</div>
+    </div>
+    <div class="cat-card" style="--color:#F59E0B" onclick="selectCategory('traffic')" id="cat-traffic">
+      <div class="cat-icon">🚦</div><div class="cat-name">Traffic Problems</div>
+      <div class="cat-dept">State Traffic Police / Urban Transport</div>
+      <div class="cat-badge">Traffic Dept</div>
+    </div>
+    <div class="cat-card" style="--color:#8B5CF6" onclick="selectCategory('streetlight')" id="cat-streetlight">
+      <div class="cat-icon">💡</div><div class="cat-name">Streetlight Failure</div>
+      <div class="cat-dept">State DISCOM / Municipal Electricity Div</div>
+      <div class="cat-badge">Electricity</div>
+    </div>
+    <div class="cat-card" style="--color:#10B981" onclick="selectCategory('garbage')" id="cat-garbage">
+      <div class="cat-icon">🗑️</div><div class="cat-name">Garbage / Waste Issue</div>
+      <div class="cat-dept">Swachh Bharat Mission / ULB / Nagar Nigam</div>
+      <div class="cat-badge">Sanitation</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLAINT FLOW -->
+<section id="report" class="flow-section">
+  <div class="flow-inner">
+    <div style="margin-bottom:40px;">
+      <div class="section-label">AI-Powered Complaint System</div>
+      <h2 style="font-family:'Sora',sans-serif;font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:8px;">File Your Complaint</h2>
+      <p style="color:var(--text-muted);">Works for any city in India. AI drafts a formal complaint, explains the process, and translates to your language.</p>
+    </div>
+
+    <div class="flow-steps" id="stepIndicators">
+      <div class="step-item active" id="si-1"><div class="step-circle">1</div><div class="step-label">Details</div></div>
+      <div class="step-item" id="si-2"><div class="step-circle">2</div><div class="step-label">AI Draft</div></div>
+      <div class="step-item" id="si-3"><div class="step-circle">3</div><div class="step-label">Department</div></div>
+      <div class="step-item" id="si-4"><div class="step-circle">4</div><div class="step-label">Translate</div></div>
+      <div class="step-item" id="si-5"><div class="step-circle">5</div><div class="step-label">Submit</div></div>
+    </div>
+
+    <!-- PANEL 1 — Details -->
+    <div class="panel active" id="panel-1">
+      <div class="form-row-3">
+        <div class="form-group">
+          <label>State / UT *</label>
+          <select id="f-state" onchange="syncStateFromForm()"><option value="">Select State...</option></select>
+        </div>
+        <div class="form-group">
+          <label>City / District *</label>
+          <input type="text" id="f-city" placeholder="e.g. Mumbai, Jaipur, Bhopal" />
+        </div>
+        <div class="form-group">
+          <label>Issue Category *</label>
+          <select id="issue-type" onchange="updateCategoryFromForm()">
+            <option value="">Select issue...</option>
+            <option value="pothole">🕳️ Potholes & Road Damage</option>
+            <option value="water">💧 Water Pipeline Issues</option>
+            <option value="traffic">🚦 Traffic Problems</option>
+            <option value="streetlight">💡 Streetlight Failure</option>
+            <option value="garbage">🗑️ Garbage / Waste Issue</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Full Name *</label>
+          <input type="text" id="user-name" placeholder="As per Aadhaar / ID" />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input type="tel" id="user-phone" placeholder="+91 XXXXX XXXXX" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Exact Location / Address of Issue *</label>
+        <input type="text" id="location" placeholder="Street name, landmark, ward no., pincode..." />
+      </div>
+      <div class="form-group">
+        <label>Describe the Problem in Detail *</label>
+        <textarea id="issue-desc" rows="4" placeholder="Describe size, severity, duration, hazard, impact on public..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nearest Landmark</label>
+          <input type="text" id="landmark" placeholder="Near school / temple / junction..." />
+        </div>
+        <div class="form-group">
+          <label>How long has this existed?</label>
+          <select id="duration">
+            <option value="a few days">A few days</option>
+            <option value="about a week">About a week</option>
+            <option value="2–4 weeks">2–4 weeks</option>
+            <option value="over a month">Over a month</option>
+            <option value="several months">Several months</option>
+          </select>
+        </div>
+      </div>
+      <div class="error-msg" id="p1-error"></div>
+      <div class="flex-end">
+        <button class="btn-nav btn-nav-next" onclick="goToPanel(2)">Next: AI Draft →</button>
+      </div>
+    </div>
+
+    <!-- PANEL 2 — AI Draft -->
+    <div class="panel" id="panel-2">
+
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;">Your complaint details are saved. Click Generate to create a formal AI-drafted letter.</p>
+      <div class="ai-card">
+        <div class="ai-tag"><div class="ai-dot"></div> AI Generated — State-Specific Draft</div>
+        <h3>Formal Complaint Letter</h3>
+        <div class="ai-complaint-text" id="ai-draft-text" contenteditable="true">Click "Generate Draft" to create your AI-powered complaint letter...</div>
+        <div class="ai-actions">
+          <button class="ai-btn ai-btn-teal" onclick="generateAIDraft()" id="gen-btn">✨ Generate Draft</button>
+          <button class="ai-btn ai-btn-ghost" onclick="copyDraft()">📋 Copy</button>
+          <button class="ai-btn ai-btn-ghost" onclick="generateAIDraft()">🔄 Regenerate</button>
+        </div>
+      </div>
+      <div class="error-msg" id="p2-error"></div>
+      <div class="flex-end">
+        <button class="btn-nav btn-nav-back" onclick="goToPanel(1)">← Back</button>
+        <button class="btn-nav btn-nav-next" onclick="goToPanel(3)">Next: Department →</button>
+      </div>
+    </div>
+
+    <!-- PANEL 3 — Department Info -->
+    <div class="panel" id="panel-3">
+      <div id="dept-info-container"></div>
+      <h3 style="font-family:Sora,sans-serif;font-weight:700;color:var(--navy);margin-top:28px;margin-bottom:4px;">Step-by-Step Filing Process</h3>
+      <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:16px;">How to officially register your complaint in India:</p>
+      <div id="process-steps-container"></div>
+      <div class="flex-end">
+        <button class="btn-nav btn-nav-back" onclick="goToPanel(2)">← Back</button>
+        <button class="btn-nav btn-nav-next" onclick="goToPanel(4)">Next: Translate →</button>
+      </div>
+    </div>
+
+    <!-- PANEL 4 — Translate -->
+    <div class="panel" id="panel-4">
+      <div class="section-label">Language Translation</div>
+      <h3 style="font-family:Sora,sans-serif;font-weight:700;color:var(--navy);font-size:1.3rem;margin-bottom:4px;">Translate Your Complaint</h3>
+      <p style="color:var(--text-muted);font-size:0.9rem;">Translate to any Indian language using free translation. For best results, generate the AI draft first.</p>
+      <div class="lang-chips" id="lang-chips">
+        <div class="lang-chip active" onclick="selectLang(this,'en')">English</div>
+        <div class="lang-chip" onclick="selectLang(this,'hi')">हिन्दी</div>
+        <div class="lang-chip" onclick="selectLang(this,'bn')">বাংলা</div>
+        <div class="lang-chip" onclick="selectLang(this,'te')">తెలుగు</div>
+        <div class="lang-chip" onclick="selectLang(this,'mr')">मराठी</div>
+        <div class="lang-chip" onclick="selectLang(this,'ta')">தமிழ்</div>
+        <div class="lang-chip" onclick="selectLang(this,'gu')">ગુજરાતી</div>
+        <div class="lang-chip" onclick="selectLang(this,'kn')">ಕನ್ನಡ</div>
+        <div class="lang-chip" onclick="selectLang(this,'ml')">മലയാളം</div>
+        <div class="lang-chip" onclick="selectLang(this,'pa')">ਪੰਜਾਬੀ</div>
+        <div class="lang-chip" onclick="selectLang(this,'or')">ଓଡ଼ିଆ</div>
+        <div class="lang-chip" onclick="selectLang(this,'as')">অসমীয়া</div>
+        <div class="lang-chip" onclick="selectLang(this,'ur')">اردو</div>
+      </div>
+      <div class="translated-box" id="translated-output">Select a language and click Translate.</div>
+      <div class="ai-actions mt-4">
+        <button class="ai-btn ai-btn-teal" onclick="translateComplaint()" id="translate-btn">🌐 Translate Now</button>
+        <button class="ai-btn ai-btn-ghost" onclick="copyTranslated()">📋 Copy Translation</button>
+      </div>
+      <div class="error-msg" id="p4-error"></div>
+      <div class="flex-end">
+        <button class="btn-nav btn-nav-back" onclick="goToPanel(3)">← Back</button>
+        <button class="btn-nav btn-nav-next" onclick="goToPanel(5)">Next: Submit →</button>
+      </div>
+    </div>
+
+    <!-- PANEL 5 — Review & Submit -->
+    <div class="panel" id="panel-5">
+      <div id="submit-view">
+        <h3 style="font-family:Sora,sans-serif;font-weight:700;color:var(--navy);font-size:1.3rem;margin-bottom:16px;">Review & Submit</h3>
+        <div id="review-card" style="background:var(--slate);border-radius:12px;padding:24px;margin-bottom:24px;font-size:0.9rem;line-height:1.9;color:var(--text);"></div>
+        <div class="form-group">
+          <label>Email Address (optional, for status updates)</label>
+          <input type="email" id="user-email" placeholder="your@email.com" />
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;margin-top:8px;">
+          <input type="checkbox" id="consent" style="width:auto;margin-top:3px;">
+          <label for="consent" style="font-size:0.85rem;color:var(--text-muted);font-weight:400;">I confirm the information is accurate and consent to sharing it with the relevant government department.</label>
+        </div>
+        <div class="error-msg" id="p5-error"></div>
+        <div class="flex-end">
+          <button class="btn-nav btn-nav-back" onclick="goToPanel(4)">← Back</button>
+          <button class="btn-nav btn-nav-submit" onclick="submitComplaint()" id="submit-btn">🚀 Submit Complaint</button>
+        </div>
+      </div>
+      <div class="success-banner" id="success-banner">
+        <div style="font-size:3rem;margin-bottom:8px;">✅</div>
+        <h3>Complaint Submitted Successfully!</h3>
+        <div class="complaint-id" id="complaint-id-display"></div>
+        <p>Save this ID to track your complaint. You'll receive updates at the mobile number provided.</p>
+        <div class="ai-actions" style="justify-content:center;margin-top:16px;">
+          <button class="ai-btn ai-btn-teal" onclick="scrollToId('track');document.getElementById('track-id-input').value=currentComplaintId;">📍 Track My Complaint</button>
+          <button class="ai-btn ai-btn-ghost" style="background:rgba(22,101,52,0.1);color:#166534;border-color:#86EFAC;" onclick="resetForm()">+ New Complaint</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKING -->
+<section id="track" class="tracking-section">
+  <div class="section-label">Live Status Tracking</div>
+  <h2>Track Your Complaint</h2>
+  <p style="color:var(--text-muted);">Enter your Complaint ID to see the current status and department updates.</p>
+  <div class="track-input-row">
+    <input type="text" id="track-id-input" placeholder="Enter Complaint ID (e.g. FBF-MH-2025-4821)" />
+    <button class="track-btn" onclick="trackComplaint()">Track →</button>
+  </div>
+  <div class="error-msg" id="track-error" style="display:none;"></div>
+  <div class="track-result" id="track-result">
+    <div class="track-top">
+      <div>
+        <div class="track-id" id="tr-id"></div>
+        <div class="track-title" id="tr-title"></div>
+      </div>
+      <div class="status-badge" id="tr-status"></div>
+    </div>
+    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:20px;" id="tr-location"></p>
+    <div class="timeline" id="tr-timeline"></div>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;" id="tr-dept"></p>
+  </div>
+</section>
+
+<!-- NATIONAL PORTALS -->
+<section id="portals" class="portals-section">
+  <div class="portals-inner">
+    <div class="section-label" style="color:var(--teal);">National Grievance Portals</div>
+    <h2>Official Government Portals — All India</h2>
+    <p>These central portals accept complaints from any state.</p>
+    <div class="portals-grid">
+      <div class="portal-card" onclick="window.open('https://pgportal.gov.in','_blank')"><div class="picon">🏛️</div><h4>CPGRAMS</h4><p>Central Public Grievance Redress & Monitoring System.</p><span class="plink">pgportal.gov.in</span></div>
+      <div class="portal-card" onclick="window.open('https://swachhbharatmission.gov.in','_blank')"><div class="picon">♻️</div><h4>Swachh Bharat Mission</h4><p>Garbage, sanitation, solid waste management issues.</p><span class="plink">swachhbharatmission.gov.in</span></div>
+      <div class="portal-card" onclick="window.open('https://jaljeevanmission.gov.in','_blank')"><div class="picon">💧</div><h4>Jal Jeevan Mission</h4><p>Water supply and pipeline issues. Helpline: 1916.</p><span class="plink">jaljeevanmission.gov.in</span></div>
+      <div class="portal-card" onclick="window.open('https://nhai.gov.in','_blank')"><div class="picon">🛣️</div><h4>NHAI Grievance Portal</h4><p>National Highway potholes & road damage. Helpline: 1033.</p><span class="plink">nhai.gov.in</span></div>
+      <div class="portal-card" onclick="window.open('https://smartcities.gov.in','_blank')"><div class="picon">🏙️</div><h4>Smart Cities Mission</h4><p>Urban infrastructure, traffic, streetlight issues.</p><span class="plink">smartcities.gov.in</span></div>
+      <div class="portal-card" onclick="window.open('https://umang.gov.in','_blank')"><div class="picon">📱</div><h4>UMANG App</h4><p>One app for 2000+ govt services across all states.</p><span class="plink">umang.gov.in</span></div>
+      <div class="portal-card" onclick="window.open('https://mygov.in','_blank')"><div class="picon">🗳️</div><h4>MyGov Portal</h4><p>Citizen engagement for central government schemes.</p><span class="plink">mygov.in</span></div>
+      <div class="portal-card"><div class="picon">📞</div><h4>State CM Helplines</h4><p>UP-1076, MP-181, RJ-181, HR-1100, MH-1800-120-8040 and more.</p><span class="plink">State-specific portals</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🛠️ <span>FixBeforeFail</span> — Empowering Every Indian Citizen to Build Better Cities</p>
+  <p style="margin-top:8px;">🇮🇳 Covering all 28 States & 8 Union Territories · Powered by AI for Public Good</p>
+  <p style="margin-top:8px;font-size:0.75rem;">National Helpline: <span style="color:var(--amber);">1916</span> &nbsp;|&nbsp; CPGRAMS: <span style="color:var(--amber);">pgportal.gov.in</span> &nbsp;|&nbsp; NHAI: <span style="color:var(--amber);">1033</span></p>
+</footer>
+
+<script>
+// ── Embedded State Data (no backend needed) ──────────────────────────────────
+const STATE_DATA = {
+  AP:{name:"Andhra Pradesh",road:{dept:"AP Roads & Buildings Dept",hl:"1800-425-0099",portal:"aproads.in"},water:{dept:"AP Water Resources Dept",hl:"1916",portal:"apwrd.ap.gov.in"},traffic:{dept:"AP Traffic Police",hl:"100",portal:"appolice.gov.in"},streetlight:{dept:"APSPDCL / APCPDCL",hl:"1912",portal:"apspdcl.in"},garbage:{dept:"AP Municipal Administration",hl:"1800-4254755",portal:"cdma.ap.gov.in"},cmHelpline:"0866-2410600",grievancePortal:"apcpgrams.gov.in"},
+  AR:{name:"Arunachal Pradesh",road:{dept:"AR PWD",hl:"0360-2244290",portal:"pwdar.nic.in"},water:{dept:"AR PHED",hl:"0360-2291413",portal:"phear.nic.in"},traffic:{dept:"AR Traffic Police",hl:"100",portal:"arunachalpradeshpolice.gov.in"},streetlight:{dept:"APDCL / AR Power",hl:"1912",portal:"arunachalpower.nic.in"},garbage:{dept:"AR Urban Development",hl:"0360-2215278",portal:"ud.arunachal.gov.in"},cmHelpline:"0360-2244444",grievancePortal:"pgportal.gov.in"},
+  AS:{name:"Assam",road:{dept:"Assam PWD / Roads Division",hl:"1800-345-3344",portal:"pwd.assam.gov.in"},water:{dept:"Assam Jal Board / PHED",hl:"1800-345-3508",portal:"phed.assam.gov.in"},traffic:{dept:"Assam Traffic Police",hl:"103",portal:"assampolice.gov.in"},streetlight:{dept:"APDCL",hl:"1912",portal:"apdcl.org"},garbage:{dept:"Assam Urban Affairs",hl:"0361-2237270",portal:"udd.assam.gov.in"},cmHelpline:"0361-2237221",grievancePortal:"pgportal.gov.in"},
+  BR:{name:"Bihar",road:{dept:"Bihar PWD / Road Construction Dept",hl:"1800-345-6100",portal:"rcd.bih.nic.in"},water:{dept:"Bihar PHED / BUIDCO",hl:"1800-345-2711",portal:"phed.bih.nic.in"},traffic:{dept:"Bihar Traffic Police",hl:"1800-3456-999",portal:"biharpolice.bih.nic.in"},streetlight:{dept:"NBPDCL / SBPDCL",hl:"1912",portal:"nbpdcl.co.in"},garbage:{dept:"Bihar Nagar Vikas (UDHD)",hl:"0612-2222622",portal:"udhd.bihar.gov.in"},cmHelpline:"1800-345-6188",grievancePortal:"jansamadhan.bihar.gov.in"},
+  CG:{name:"Chhattisgarh",road:{dept:"CG PWD",hl:"1800-233-4444",portal:"pwd.cg.gov.in"},water:{dept:"CG PHED",hl:"1916",portal:"phed.cg.gov.in"},traffic:{dept:"CG Traffic Police",hl:"100",portal:"cgpolice.gov.in"},streetlight:{dept:"CSPDCL",hl:"1912",portal:"cspdcl.co.in"},garbage:{dept:"CG Urban Administration",hl:"1800-233-1234",portal:"uad.cg.gov.in"},cmHelpline:"181",grievancePortal:"cgsamadhan.gov.in"},
+  GA:{name:"Goa",road:{dept:"Goa PWD",hl:"0832-2437166",portal:"pwd.goa.gov.in"},water:{dept:"Goa Water Resources Dept",hl:"0832-2221600",portal:"wrd.goa.gov.in"},traffic:{dept:"Goa Traffic Cell",hl:"100",portal:"goapolice.gov.in"},streetlight:{dept:"Goa Electricity Dept",hl:"1912",portal:"electricitydepartment.goa.gov.in"},garbage:{dept:"North & South Goa Municipality",hl:"0832-2427017",portal:"northgoadists.goa.gov.in"},cmHelpline:"1800-233-0022",grievancePortal:"pgportal.gov.in"},
+  GJ:{name:"Gujarat",road:{dept:"Gujarat Roads & Buildings / NHAI",hl:"1800-233-1030",portal:"r-and-b.gujarat.gov.in"},water:{dept:"Gujarat Water Supply & Sewerage Board",hl:"1916",portal:"gwssb.gujarat.gov.in"},traffic:{dept:"Gujarat Traffic Police",hl:"1800-233-1522",portal:"gujaratpolice.gov.in"},streetlight:{dept:"PGVCL / MGVCL / UGVCL",hl:"1912",portal:"pgvcl.com"},garbage:{dept:"Gujarat Urban Development Mission",hl:"1800-233-5500",portal:"gudm.gujarat.gov.in"},cmHelpline:"181",grievancePortal:"cmoguj.gujarat.gov.in"},
+  HR:{name:"Haryana",road:{dept:"Haryana PWD (B&R)",hl:"1800-180-2345",portal:"pwdharyana.gov.in"},water:{dept:"PHED Haryana",hl:"1916",portal:"phed.haryana.gov.in"},traffic:{dept:"Haryana Traffic Police",hl:"1800-180-1091",portal:"haryanapolice.gov.in"},streetlight:{dept:"UHBVNL / DHBVNL",hl:"1912",portal:"uhbvnl.org.in"},garbage:{dept:"ULB Haryana / Swachh Haryana",hl:"1100",portal:"ulbharyana.gov.in"},cmHelpline:"1100",grievancePortal:"saralharyana.gov.in"},
+  HP:{name:"Himachal Pradesh",road:{dept:"HP PWD",hl:"1800-180-8007",portal:"hppwd.nic.in"},water:{dept:"HP Jal Shakti Vibhag",hl:"1916",portal:"hpiph.nic.in"},traffic:{dept:"HP Traffic Police",hl:"100",portal:"himachalpolice.gov.in"},streetlight:{dept:"HPSEBL",hl:"1912",portal:"hpsebl.in"},garbage:{dept:"HP Urban Development",hl:"0177-2622628",portal:"ud.hp.gov.in"},cmHelpline:"1100",grievancePortal:"pgportal.gov.in"},
+  JH:{name:"Jharkhand",road:{dept:"Jharkhand PWD / Road Construction",hl:"0651-2490070",portal:"rcd.jharkhand.gov.in"},water:{dept:"Jharkhand PHED",hl:"1916",portal:"prd.jharkhand.gov.in"},traffic:{dept:"Jharkhand Traffic Police",hl:"100",portal:"jhpolice.gov.in"},streetlight:{dept:"JBVNL",hl:"1912",portal:"jbvnl.co.in"},garbage:{dept:"Urban Development Dept",hl:"0651-2491480",portal:"udd.jharkhand.gov.in"},cmHelpline:"181",grievancePortal:"pgportal.gov.in"},
+  KA:{name:"Karnataka",road:{dept:"BBMP / Karnataka PWD / KRDCL",hl:"1916",portal:"bbmpgov.in"},water:{dept:"KUWS&DB / BWSSB",hl:"1916",portal:"bwssb.co.in"},traffic:{dept:"Karnataka Traffic Police",hl:"103",portal:"ksp.gov.in"},streetlight:{dept:"BESCOM / ESCOMS",hl:"1912",portal:"bescom.org"},garbage:{dept:"BBMP SWM / Swachh Bharat",hl:"1916",portal:"bbmpgov.in"},cmHelpline:"1902",grievancePortal:"cmgoc.karnataka.gov.in"},
+  KL:{name:"Kerala",road:{dept:"Kerala PWD / Roads & Bridges",hl:"1800-425-0123",portal:"keralapwd.gov.in"},water:{dept:"Kerala Water Authority (KWA)",hl:"1916",portal:"kwa.kerala.gov.in"},traffic:{dept:"Kerala Traffic Police",hl:"1800-425-1155",portal:"keralapolice.gov.in"},streetlight:{dept:"KSEB",hl:"1912",portal:"kseb.in"},garbage:{dept:"Haritha Keralam / Local Self Govt",hl:"1800-425-4747",portal:"lsgkerala.gov.in"},cmHelpline:"1916",grievancePortal:"grievances.kerala.gov.in"},
+  MP:{name:"Madhya Pradesh",road:{dept:"MP PWD / Road Development Corp",hl:"181",portal:"mpmpwd.nic.in"},water:{dept:"MP Urban Administration / PHED",hl:"181",portal:"phed.mp.gov.in"},traffic:{dept:"MP Traffic Police",hl:"181",portal:"mppolice.gov.in"},streetlight:{dept:"MPPKVVCL / MPPML",hl:"1912",portal:"mpcz.co.in"},garbage:{dept:"MP Urban Development (UADD)",hl:"181",portal:"uad.mp.gov.in"},cmHelpline:"181",grievancePortal:"samadhan.mp.gov.in"},
+  MH:{name:"Maharashtra",road:{dept:"MSRDC / PWD / BMC / MMRDA",hl:"1800-120-8040",portal:"mcgm.gov.in"},water:{dept:"MCGM Hydraulic Dept / MIDC",hl:"1916",portal:"mcgm.gov.in"},traffic:{dept:"Maharashtra Traffic Police",hl:"103",portal:"mahatrafficpolice.gov.in"},streetlight:{dept:"MSEDCL / BEST",hl:"1912",portal:"mahadiscom.in"},garbage:{dept:"BMC / Swachh Maharashtra",hl:"1916",portal:"mcgm.gov.in"},cmHelpline:"1800-120-8040",grievancePortal:"mahaonline.gov.in"},
+  MN:{name:"Manipur",road:{dept:"Manipur PWD",hl:"0385-2450066",portal:"pwdmanipur.nic.in"},water:{dept:"PHED Manipur",hl:"0385-2450812",portal:"phemanipur.nic.in"},traffic:{dept:"Manipur Traffic Police",hl:"100",portal:"manipurpolice.gov.in"},streetlight:{dept:"MSPDCL",hl:"1912",portal:"mspdcl.nic.in"},garbage:{dept:"Imphal Municipal Council",hl:"0385-2443090",portal:"imphalmunicipality.nic.in"},cmHelpline:"1800-345-3821",grievancePortal:"pgportal.gov.in"},
+  ML:{name:"Meghalaya",road:{dept:"Meghalaya PWD",hl:"0364-2225317",portal:"megpwd.nic.in"},water:{dept:"Meghalaya PHED",hl:"0364-2228800",portal:"megphed.gov.in"},traffic:{dept:"Meghalaya Traffic Police",hl:"100",portal:"meghalayapolice.gov.in"},streetlight:{dept:"MePDCL",hl:"1912",portal:"mepdcl.gov.in"},garbage:{dept:"Shillong Municipal Board",hl:"0364-2222625",portal:"shillongmunicipal.gov.in"},cmHelpline:"1800-345-3672",grievancePortal:"pgportal.gov.in"},
+  MZ:{name:"Mizoram",road:{dept:"Mizoram PWD",hl:"0389-2312842",portal:"pwdmizoram.nic.in"},water:{dept:"PHED Mizoram",hl:"0389-2343411",portal:"phemizoram.nic.in"},traffic:{dept:"Mizoram Traffic Police",hl:"100",portal:"mizorampolice.mizoram.gov.in"},streetlight:{dept:"Power & Electricity Dept Mizoram",hl:"1912",portal:"powermz.nic.in"},garbage:{dept:"Aizawl Municipal Council",hl:"0389-2322740",portal:"aizawlmunicipa.gov.in"},cmHelpline:"1800-345-3891",grievancePortal:"pgportal.gov.in"},
+  NL:{name:"Nagaland",road:{dept:"Nagaland PWD",hl:"0370-2270098",portal:"nagalandpwd.nic.in"},water:{dept:"PHED Nagaland",hl:"0370-2291380",portal:"phednagaland.nic.in"},traffic:{dept:"Nagaland Traffic Police",hl:"100",portal:"nagalandpolice.gov.in"},streetlight:{dept:"DoE Nagaland",hl:"1912",portal:"doenagaland.nic.in"},garbage:{dept:"Kohima Municipal Council",hl:"0370-2290001",portal:"kohima.nic.in"},cmHelpline:"1800-345-3705",grievancePortal:"pgportal.gov.in"},
+  OD:{name:"Odisha",road:{dept:"Odisha PWD / NHAI",hl:"1800-345-6770",portal:"odpwd.nic.in"},water:{dept:"PHEO / WATCO Odisha",hl:"1916",portal:"pheo.in"},traffic:{dept:"Odisha Traffic Police",hl:"100",portal:"odishapolice.gov.in"},streetlight:{dept:"SOUTHCO / NESCO / WESCO",hl:"1912",portal:"southco.in"},garbage:{dept:"Odisha Urban Development",hl:"1916",portal:"orissahousingboard.gov.in"},cmHelpline:"14545",grievancePortal:"mo.odisha.gov.in"},
+  PB:{name:"Punjab",road:{dept:"Punjab PWD (B&R) / NHAI",hl:"1800-180-2222",portal:"punjabpwd.gov.in"},water:{dept:"Punjab Water Supply & Sewerage Board",hl:"1916",portal:"pwssb.punjab.gov.in"},traffic:{dept:"Punjab Traffic Police",hl:"1800-180-8098",portal:"punjabpolice.gov.in"},streetlight:{dept:"PSPCL",hl:"1912",portal:"pspcl.in"},garbage:{dept:"Punjab Local Govts / Swachh Punjab",hl:"1800-137-2727",portal:"lgpunjab.gov.in"},cmHelpline:"1100",grievancePortal:"pgportal.gov.in"},
+  RJ:{name:"Rajasthan",road:{dept:"Rajasthan PWD / RSDCL",hl:"181",portal:"pwd.rajasthan.gov.in"},water:{dept:"PHED Rajasthan",hl:"181",portal:"phed.rajasthan.gov.in"},traffic:{dept:"Rajasthan Traffic Police",hl:"1800-180-6127",portal:"police.rajasthan.gov.in"},streetlight:{dept:"JVVNL / AVVNL / JdVVNL",hl:"1912",portal:"jaipurdiscom.in"},garbage:{dept:"Rajasthan Urban Development",hl:"181",portal:"lsg.rajasthan.gov.in"},cmHelpline:"181",grievancePortal:"sampark.rajasthan.gov.in"},
+  SK:{name:"Sikkim",road:{dept:"Sikkim PWD",hl:"03592-202259",portal:"sikkimpwd.gov.in"},water:{dept:"Sikkim PHED",hl:"03592-205271",portal:"sikkimphed.gov.in"},traffic:{dept:"Sikkim Traffic Police",hl:"100",portal:"sikkimpolice.gov.in"},streetlight:{dept:"Sikkim Power Dept",hl:"1912",portal:"sikkim.gov.in"},garbage:{dept:"Gangtok Municipal Corporation",hl:"03592-231041",portal:"smc.sikkim.gov.in"},cmHelpline:"1800-345-3236",grievancePortal:"pgportal.gov.in"},
+  TN:{name:"Tamil Nadu",road:{dept:"Highways & Minor Ports Dept / TNRDC",hl:"1800-425-1188",portal:"highways.tn.gov.in"},water:{dept:"TWAD / CMWSSB",hl:"1916",portal:"twadboard.gov.in"},traffic:{dept:"TN Traffic Police",hl:"103",portal:"tnpolice.gov.in"},streetlight:{dept:"TANGEDCO / TNEB",hl:"1912",portal:"tangedco.gov.in"},garbage:{dept:"GCC / Swachh Tamil Nadu",hl:"1913",portal:"chennaicorporation.gov.in"},cmHelpline:"1100",grievancePortal:"grievance.tn.gov.in"},
+  TS:{name:"Telangana",road:{dept:"TS Roads & Buildings / GHMC",hl:"1800-425-0512",portal:"rd.telangana.gov.in"},water:{dept:"HMWSSB / TSMDP",hl:"1916",portal:"hyderabadwater.gov.in"},traffic:{dept:"TS Traffic Police",hl:"100",portal:"tspolice.gov.in"},streetlight:{dept:"TSSPDCL / TSNPDCL",hl:"1912",portal:"tssouthernpower.com"},garbage:{dept:"GHMC / TSSWM",hl:"040-21111111",portal:"ghmc.gov.in"},cmHelpline:"1902",grievancePortal:"pgrs.telangana.gov.in"},
+  TR:{name:"Tripura",road:{dept:"Tripura PWD",hl:"0381-2324419",portal:"pwd.tripura.gov.in"},water:{dept:"Tripura Jal Board",hl:"1916",portal:"twb.tripura.gov.in"},traffic:{dept:"Tripura Traffic Police",hl:"100",portal:"tripurapolice.gov.in"},streetlight:{dept:"TSECL",hl:"1912",portal:"tsecl.in"},garbage:{dept:"Agartala Municipal Council",hl:"0381-2382411",portal:"agartalamc.gov.in"},cmHelpline:"1800-345-3665",grievancePortal:"pgportal.gov.in"},
+  UP:{name:"Uttar Pradesh",road:{dept:"UP PWD / UPPWD / NHAI",hl:"1076",portal:"uppwd.gov.in"},water:{dept:"Jal Nigam / UP Jal Board",hl:"1916",portal:"upjalnigam.gov.in"},traffic:{dept:"UP Traffic Police",hl:"1076",portal:"uppolice.gov.in"},streetlight:{dept:"UPPCL / DISCOMs",hl:"1912",portal:"uppcl.org"},garbage:{dept:"UP Nagar Vikas / Swachh UP",hl:"1076",portal:"upsuda.com"},cmHelpline:"1076",grievancePortal:"jansunwai.up.nic.in"},
+  UK:{name:"Uttarakhand",road:{dept:"Uttarakhand PWD / RIDCOR",hl:"1800-180-4141",portal:"pwduk.gov.in"},water:{dept:"Uttarakhand Jal Sansthan",hl:"1916",portal:"ujs.uk.gov.in"},traffic:{dept:"Uttarakhand Traffic Police",hl:"100",portal:"uttarakhandpolice.uk.gov.in"},streetlight:{dept:"UPCL",hl:"1912",portal:"upcl.org"},garbage:{dept:"ULB Uttarakhand",hl:"1800-180-4141",portal:"urban.uk.gov.in"},cmHelpline:"1905",grievancePortal:"pgportal.gov.in"},
+  WB:{name:"West Bengal",road:{dept:"WB PWD / Kolkata NKDA",hl:"1800-345-5505",portal:"wbpwd.gov.in"},water:{dept:"KMC Water / WBPHED",hl:"1916",portal:"kmcgov.in"},traffic:{dept:"Kolkata / WB Traffic Police",hl:"100",portal:"kolkatapolice.gov.in"},streetlight:{dept:"WBSEDCL / CESC",hl:"1912",portal:"wbsedcl.in"},garbage:{dept:"KMC / WBPCB Solid Waste",hl:"1916",portal:"kmcgov.in"},cmHelpline:"1800-345-5505",grievancePortal:"pgportal.gov.in"},
+  AN:{name:"Andaman & Nicobar Islands",road:{dept:"A&N PWD",hl:"03192-232273",portal:"and.nic.in"},water:{dept:"PHE Department A&N",hl:"03192-232655",portal:"and.nic.in"},traffic:{dept:"A&N Traffic Police",hl:"100",portal:"and.nic.in"},streetlight:{dept:"Electricity Dept A&N",hl:"1912",portal:"and.nic.in"},garbage:{dept:"Port Blair Municipal Council",hl:"03192-230355",portal:"pbmc.and.nic.in"},cmHelpline:"03192-232297",grievancePortal:"pgportal.gov.in"},
+  CH:{name:"Chandigarh",road:{dept:"Chandigarh Engg Dept / NHAI",hl:"1800-180-2020",portal:"chandigarh.gov.in"},water:{dept:"Chandigarh Municipal Corp Water",hl:"1916",portal:"mcchandigarh.gov.in"},traffic:{dept:"Chandigarh Traffic Police",hl:"0172-2745882",portal:"chandigarhpolice.gov.in"},streetlight:{dept:"Chandigarh Electricity Dept",hl:"1912",portal:"chandigarh.gov.in"},garbage:{dept:"MC Chandigarh Sanitation",hl:"1916",portal:"mcchandigarh.gov.in"},cmHelpline:"1800-180-2020",grievancePortal:"pgportal.gov.in"},
+  DL:{name:"Delhi (NCT)",road:{dept:"PWD Delhi / MCD / NHAI",hl:"1076",portal:"pwd.delhi.gov.in"},water:{dept:"Delhi Jal Board (DJB)",hl:"1916",portal:"delhijalboard.nic.in"},traffic:{dept:"Delhi Traffic Police",hl:"1095",portal:"delhitrafficpolice.nic.in"},streetlight:{dept:"BSES / BRPL / BYPL / TPDDL",hl:"1912",portal:"bsesdelhi.com"},garbage:{dept:"MCD / SDMC / NDMC",hl:"1916",portal:"mcdonline.gov.in"},cmHelpline:"1076",grievancePortal:"pgportal.gov.in"},
+  JK:{name:"Jammu & Kashmir",road:{dept:"J&K PWD / JKPCC",hl:"0194-2450101",portal:"jkpwd.nic.in"},water:{dept:"J&K Jal Shakti Dept",hl:"1916",portal:"jkjalsaktidept.gov.in"},traffic:{dept:"J&K Traffic Police",hl:"100",portal:"jkpolice.gov.in"},streetlight:{dept:"JKPDCL",hl:"1912",portal:"jkpdcl.gov.in"},garbage:{dept:"SMC / JMC",hl:"0194-2452401",portal:"srinagarmunicipal.org"},cmHelpline:"0194-2473444",grievancePortal:"pgportal.gov.in"},
+  LA:{name:"Ladakh",road:{dept:"Ladakh PWD",hl:"01982-252019",portal:"leh.nic.in"},water:{dept:"PHE Ladakh",hl:"1916",portal:"ladakh.gov.in"},traffic:{dept:"Ladakh Traffic Police",hl:"100",portal:"lgladakh.gov.in"},streetlight:{dept:"Ladakh Power Dev Dept",hl:"1912",portal:"ladakh.gov.in"},garbage:{dept:"Leh / Kargil MC",hl:"01982-252400",portal:"leh.nic.in"},cmHelpline:"01982-252600",grievancePortal:"pgportal.gov.in"},
+  LD:{name:"Lakshadweep",road:{dept:"Lakshadweep PWD",hl:"04896-262230",portal:"lakshadweep.gov.in"},water:{dept:"PHE Lakshadweep",hl:"1916",portal:"lakshadweep.gov.in"},traffic:{dept:"Lakshadweep Police",hl:"100",portal:"lakshadweep.gov.in"},streetlight:{dept:"Electricity Dept Lakshadweep",hl:"1912",portal:"lakshadweep.gov.in"},garbage:{dept:"UT Admin Lakshadweep",hl:"04896-262215",portal:"lakshadweep.gov.in"},cmHelpline:"04896-262222",grievancePortal:"pgportal.gov.in"},
+  PY:{name:"Puducherry",road:{dept:"Puducherry PWD",hl:"0413-2337800",portal:"pwdpuducherry.nic.in"},water:{dept:"PHED Puducherry",hl:"1916",portal:"phedpuducherry.gov.in"},traffic:{dept:"Puducherry Traffic Police",hl:"100",portal:"puducherrypolice.gov.in"},streetlight:{dept:"Puducherry Electricity Dept",hl:"1912",portal:"electricity.py.gov.in"},garbage:{dept:"Oulgaret Municipality",hl:"0413-2654451",portal:"oulgaret.gov.in"},cmHelpline:"0413-2334000",grievancePortal:"pgportal.gov.in"},
+  DN:{name:"Dadra & NH / Daman & Diu",road:{dept:"DNH & DD PWD",hl:"0260-2630085",portal:"daman.nic.in"},water:{dept:"PHED Daman & Diu",hl:"1916",portal:"daman.nic.in"},traffic:{dept:"DNH & DD Police",hl:"100",portal:"dadranagarhaveli.gov.in"},streetlight:{dept:"Electricity Dept DNH & DD",hl:"1912",portal:"daman.nic.in"},garbage:{dept:"Municipality DNH & DD",hl:"0260-2630505",portal:"daman.nic.in"},cmHelpline:"0260-2640600",grievancePortal:"pgportal.gov.in"},
+};
+
+const ISSUE_META = {
+  pothole:{icon:'🕳️',title:'Potholes & Road Damage',deptKey:'road'},
+  water:{icon:'💧',title:'Water Pipeline Issues',deptKey:'water'},
+  traffic:{icon:'🚦',title:'Traffic Signal / Congestion',deptKey:'traffic'},
+  streetlight:{icon:'💡',title:'Streetlight Failure',deptKey:'streetlight'},
+  garbage:{icon:'🗑️',title:'Garbage / Waste Management',deptKey:'garbage'},
+};
+
+const PROCESS_STEPS = {
+  pothole:[
+    {title:'Photograph & Geolocate',desc:'Take clear photos. Note the road name, ward number, and landmark.'},
+    {title:'Call State PWD / Municipal Helpline',desc:'Call your state PWD helpline (see above). Get an acknowledgement number.'},
+    {title:'File Online via State Portal or CPGRAMS',desc:'Visit your state PWD/municipal portal or <a href="https://pgportal.gov.in" target="_blank">pgportal.gov.in</a>. Attach photos.'},
+    {title:'NHAI App (National Highways only)',desc:'Download "NHAI One" app or call 1033 for NH roads.'},
+    {title:'Escalate if No Action in 7 Days',desc:'File on <a href="https://pgportal.gov.in" target="_blank">CPGRAMS</a> or contact your Ward Councillor / CM Helpline.'},
+  ],
+  water:[
+    {title:'Document the Issue',desc:'Photo/video the leak or contamination. Note water pressure and supply status.'},
+    {title:'Call 1916 (National Water Helpline)',desc:'1916 covers Jal Jeevan Mission and most state water boards.'},
+    {title:'File via State Water Board Portal',desc:'Upload photos and description on your state water board portal.'},
+    {title:'Visit Sub-Division Office',desc:'Go with a written complaint, photos, and your water account details.'},
+    {title:'Escalate via Jal Jeevan Mission',desc:'Visit <a href="https://jaljeevanmission.gov.in" target="_blank">jaljeevanmission.gov.in</a> for escalation.'},
+  ],
+  traffic:[
+    {title:'Document with Video/Photos',desc:'Record the signal malfunction. Include junction name, signal ID, and time.'},
+    {title:'Call Traffic Police Helpline',desc:'Call 103 (national) or your city traffic police helpline.'},
+    {title:'File on State Police Portal',desc:'Citizen Services → Traffic Grievance. Upload evidence.'},
+    {title:'Use Smart City / Municipal App',desc:'Many Smart Cities have dedicated apps for traffic complaints.'},
+    {title:'Write to DCP Traffic',desc:'For persistent issues, write to the Deputy Commissioner of Police (Traffic) with video evidence.'},
+  ],
+  streetlight:[
+    {title:'Note Pole Number & Location',desc:'Every pole has a number stenciled on it. Note this + road name + ward.'},
+    {title:'Call 1912 (Electricity Helpline)',desc:'1912 works for most state DISCOMs. Provide the pole number.'},
+    {title:'File on State DISCOM Portal',desc:'Select "Street Light Complaint", enter pole number, upload a photo.'},
+    {title:'Contact Municipal Electrical Division',desc:'Municipality-maintained lights need separate ULB/Nagar Nigam complaint.'},
+    {title:'Escalate if Not Fixed in 5 Days',desc:'Write to Executive Engineer (Electrical) or file on CPGRAMS.'},
+  ],
+  garbage:[
+    {title:'Photograph the Site',desc:'Capture the overflowing bin or dump. Include the street sign in frame.'},
+    {title:'Use Swachh City App',desc:'Download "Swachh City" (MoHUA). Report with photo and GPS — instantly routed.'},
+    {title:'Call Your Municipal Helpline',desc:'National: Swachh Bharat helpline 1800-11-4477.'},
+    {title:'Submit Written Complaint to Ward Office',desc:'Visit with printed photos. Ask for a stamped acknowledgement.'},
+    {title:'Escalate if No Action in 48 hrs',desc:'Escalate to Ward Health Officer or file on <a href="https://pgportal.gov.in" target="_blank">CPGRAMS</a>.'},
+  ],
+};
+
+// Seeded complaints for demo tracking
+const SEEDED_COMPLAINTS = {
+  'FBF-MH-2025-4821':{complaintId:'FBF-MH-2025-4821',issueIcon:'🕳️',issueTitle:'Potholes & Road Damage',location:'Near Dadar Station, Tilak Bridge',city:'Mumbai',stateName:'Maharashtra',status:'In Progress',assignedDept:'BMC Roads Division',deptHelpline:'1800-120-8040',timeline:[{label:'Complaint Received',note:'Jun 10, 2025 — Acknowledged by BMC portal',done:true},{label:'Forwarded to Road Dept',note:'Jun 11, 2025 — Assigned to Ward Officer',done:true},{label:'Site Inspection',note:'Jun 13, 2025 — Inspector visited and confirmed issue',done:true},{label:'Repair Scheduled',note:'Tentative: Jun 20, 2025',active:true},{label:'Resolved & Closed',note:'Pending'}]},
+  'FBF-TN-2025-3107':{complaintId:'FBF-TN-2025-3107',issueIcon:'💧',issueTitle:'Water Pipeline Issues',location:'Anna Nagar 4th Avenue, near Water Tank',city:'Chennai',stateName:'Tamil Nadu',status:'Resolved',assignedDept:'CMWSSB Water Board',deptHelpline:'044-28592828',timeline:[{label:'Complaint Received',note:'May 20, 2025',done:true},{label:'Forwarded to Water Board',note:'May 21, 2025',done:true},{label:'Emergency Repair Team Dispatched',note:'May 22, 2025',done:true},{label:'Pipeline Fixed',note:'May 23, 2025 — Leak sealed',done:true},{label:'Resolved & Closed',note:'May 24, 2025 — Verified by supervisor',done:true}]},
+  'FBF-DL-2025-7743':{complaintId:'FBF-DL-2025-7743',issueIcon:'💡',issueTitle:'Streetlight Failure',location:'Lajpat Nagar Market, Lane 3',city:'New Delhi',stateName:'Delhi (NCT)',status:'Pending',assignedDept:'BSES Rajdhani Power Ltd',deptHelpline:'1912',timeline:[{label:'Complaint Received',note:'Jun 24, 2025',done:true},{label:'Forwarded to DISCOM',note:'Jun 25, 2025 — Acknowledged',active:true},{label:'Technician Visit',note:'Pending'},{label:'Streetlight Repaired',note:'Pending'},{label:'Resolved & Closed',note:'Pending'}]},
+};
+
+// ── App State ────────────────────────────────────────────────────────────────
+let selectedCategory = '';
+let selectedLang = 'en';
+let currentComplaintId = '';
+let aiDraftText = '';
+
+// ── Init: populate state dropdowns ──────────────────────────────────────────
+function initStateDropdowns() {
+  const states = Object.entries(STATE_DATA)
+    .sort((a, b) => a[1].name.localeCompare(b[1].name))
+    .map(([code, s]) => `<option value="${code}">${s.name}</option>`)
+    .join('');
+  document.getElementById('state-select-input').innerHTML += states;
+  document.getElementById('f-state').innerHTML += states;
+}
+
+// ── Helpers ──────────────────────────────────────────────────────────────────
+function scrollToId(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function showError(elId, msg) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('visible');
+  el.style.display = 'block';
+}
+function hideError(elId) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.classList.remove('visible');
+  el.style.display = 'none';
+}
+
+// ── State selector ───────────────────────────────────────────────────────────
+function syncStateToForm() {
+  document.getElementById('f-state').value = document.getElementById('state-select-input').value;
+}
+function syncStateFromForm() {
+  document.getElementById('state-select-input').value = document.getElementById('f-state').value;
+}
+
+function showStateDepts() {
+  const code = document.getElementById('state-select-input').value;
+  const city = document.getElementById('city-input').value.trim();
+  if (!code) { alert('Please select a state.'); return; }
+
+  const sd = STATE_DATA[code];
+  if (!sd) { alert('State data not found.'); return; }
+
+  document.getElementById('state-banner-title').textContent =
+    `📍 ${sd.name}${city ? ' — ' + city : ''} — Department Directory`;
+
+  const items = [
+    { label: '🕳️ Road/PWD',        val: `${sd.road.dept} · ${sd.road.hl}` },
+    { label: '💧 Water Board',      val: `${sd.water.dept} · ${sd.water.hl}` },
+    { label: '🚦 Traffic Police',   val: `${sd.traffic.dept} · ${sd.traffic.hl}` },
+    { label: '💡 Electricity',      val: `${sd.streetlight.dept} · ${sd.streetlight.hl}` },
+    { label: '🗑️ Sanitation',       val: `${sd.garbage.dept} · ${sd.garbage.hl}` },
+    { label: '📞 CM Helpline',      val: sd.cmHelpline },
+    { label: '🏛️ Grievance Portal', val: sd.grievancePortal },
+  ];
+  document.getElementById('state-info-grid').innerHTML =
+    items.map(i => `<div class="sib"><label>${i.label}</label><p>${i.val}</p></div>`).join('');
+  document.getElementById('state-banner').classList.add('visible');
+}
+
+// ── Category select ──────────────────────────────────────────────────────────
+function selectCategory(cat) {
+  selectedCategory = cat;
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('cat-' + cat).classList.add('active');
+  document.getElementById('issue-type').value = cat;
+  scrollToId('report');
+  setTimeout(() => goToPanel(1), 300);
+}
+
+function updateCategoryFromForm() {
+  selectedCategory = document.getElementById('issue-type').value;
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  if (selectedCategory) document.getElementById('cat-' + selectedCategory)?.classList.add('active');
+}
+
+// ── Step navigation ──────────────────────────────────────────────────────────
+function goToPanel(n) {
+  if (n === 2) {
+    if (!validatePanel1()) return;
+    // Generate a complaint ID client-side if not already set
+    if (!currentComplaintId) {
+      const stateCode = document.getElementById('f-state').value || 'IN';
+      currentComplaintId = 'FBF-' + stateCode + '-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+    }
+  }
+  if (n === 3) renderDeptInfo();
+  if (n === 5) renderReviewCard();
+
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + n).classList.add('active');
+
+  for (let i = 1; i <= 5; i++) {
+    const si = document.getElementById('si-' + i);
+    si.classList.remove('active', 'done');
+    if (i < n) si.classList.add('done');
+    else if (i === n) si.classList.add('active');
+  }
+  scrollToId('report');
+}
+
+function validatePanel1() {
+  hideError('p1-error');
+  const fields = [
+    [document.getElementById('f-state').value,          'Please select your State / UT.'],
+    [document.getElementById('f-city').value.trim(),    'Please enter your city or district.'],
+    [document.getElementById('issue-type').value,       'Please select an issue category.'],
+    [document.getElementById('location').value.trim(),  'Please enter the issue location.'],
+    [document.getElementById('user-name').value.trim(), 'Please enter your full name.'],
+    [document.getElementById('user-phone').value.trim(),'Please enter your mobile number.'],
+    [document.getElementById('issue-desc').value.trim(),'Please describe the problem (min 10 chars).'],
+  ];
+  for (const [val, msg] of fields) {
+    if (!val || val.length < (msg.includes('10') ? 10 : 1)) {
+      showError('p1-error', msg); return false;
+    }
+  }
+  selectedCategory = document.getElementById('issue-type').value;
+  return true;
+}
+
+// ── AI Draft — Local generator, no API key needed ───────────────────────────
+async function generateAIDraft() {
+  const btn     = document.getElementById('gen-btn');
+  const draftEl = document.getElementById('ai-draft-text');
+  hideError('p2-error');
+
+  const stateCode = document.getElementById('f-state').value;
+  const stateName = STATE_DATA[stateCode]?.name || stateCode;
+  const city      = document.getElementById('f-city').value.trim();
+  const issueType = document.getElementById('issue-type').value;
+  const userName  = document.getElementById('user-name').value.trim();
+  const phone     = document.getElementById('user-phone').value.trim();
+  const location  = document.getElementById('location').value.trim();
+  const landmark  = document.getElementById('landmark').value.trim();
+  const desc      = document.getElementById('issue-desc').value.trim();
+  const duration  = document.getElementById('duration').value;
+  const meta      = ISSUE_META[issueType] || {};
+  const dept      = STATE_DATA[stateCode]?.[meta.deptKey] || {};
+  const deptName  = dept.dept || 'Concerned Department';
+  const helpline  = dept.hl  || '1916';
+  const portal    = dept.portal || 'pgportal.gov.in';
+  const grievance = STATE_DATA[stateCode]?.grievancePortal || 'pgportal.gov.in';
+  const cmHl      = STATE_DATA[stateCode]?.cmHelpline || '';
+
+  btn.innerHTML = '<span class="spinner"></span>Drafting...';
+  btn.disabled  = true;
+  draftEl.textContent = 'Generating your formal complaint letter...';
+
+  // Simulate a brief processing delay for UX
+  await new Promise(r => setTimeout(r, 800));
+
+  const today     = new Date();
+  const dateStr   = today.toLocaleDateString('en-IN', { day:'2-digit', month:'long', year:'numeric' });
+  const refNo     = currentComplaintId || ('FBF-' + stateCode + '-' + today.getFullYear() + '-' + Math.floor(1000 + Math.random()*9000));
+
+  // Build urgency & timeline based on issue type
+  const urgencyMap = {
+    pothole:     { urgency: 'HIGH',   days: 7,  impact: 'poses serious risk of accidents and vehicle damage to the public' },
+    water:       { urgency: 'URGENT', days: 3,  impact: 'is causing acute water shortage and health hazards to residents' },
+    traffic:     { urgency: 'HIGH',   days: 5,  impact: 'is causing severe traffic congestion and risk of road accidents' },
+    streetlight: { urgency: 'MEDIUM', days: 5,  impact: 'is creating safety hazards, especially for pedestrians at night' },
+    garbage:     { urgency: 'HIGH',   days: 3,  impact: 'is creating serious public health and hygiene hazards' },
+  };
+  const u = urgencyMap[issueType] || { urgency:'MEDIUM', days:7, impact:'is adversely affecting the public' };
+
+  const landmarkLine = landmark ? `\nNearest Landmark   : ${landmark}` : '';
+
+  aiDraftText = `Date: ${dateStr}
+Reference No.: ${refNo}
+
+To,
+The ${deptName},
+${stateName} Government,
+${city}, ${stateName}
+
+Subject: URGENT COMPLAINT — ${(meta.title || issueType).toUpperCase()} AT ${location.toUpperCase()}, ${city.toUpperCase()} [Priority: ${u.urgency}]
+
+Respected Sir/Madam,
+
+I, ${userName}, a resident of ${city}, ${stateName}, write to bring to your immediate attention a serious civic issue that ${u.impact} in our area. Despite the problem persisting for ${duration}, no remedial action has been taken to date.
+
+DETAILS OF THE ISSUE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Issue Type         : ${meta.title || issueType}
+Location           : ${location}${landmarkLine}
+City / District    : ${city}, ${stateName}
+Duration of Issue  : ${duration}
+Complaint ID       : ${refNo}
+
+DESCRIPTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${desc}
+
+This issue ${u.impact}. Immediate intervention is requested to prevent further inconvenience and potential harm to the public.
+
+REQUEST FOR ACTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+I respectfully request that your department:
+
+1. Conduct an immediate site inspection within 48 hours of receiving this complaint.
+2. Take necessary remedial action within ${u.days} working days.
+3. Provide a written acknowledgement and an expected resolution date.
+4. Assign a nodal officer for follow-up communications.
+
+If the matter is not resolved within the stipulated time, I shall be constrained to escalate this complaint to the Chief Minister's Office (Helpline: ${cmHl || 'CM Helpline'}) and file a grievance on the CPGRAMS portal (pgportal.gov.in).
+
+COMPLAINANT DETAILS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Name     : ${userName}
+Mobile   : ${phone}
+Location : ${city}, ${stateName}
+
+RELEVANT HELPLINES & PORTALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Department Helpline : ${helpline}
+Online Portal       : ${portal}
+State Grievance     : ${grievance}
+National CPGRAMS    : pgportal.gov.in
+
+I trust this matter will receive your urgent attention.
+
+Thanking you,
+
+${userName}
+Mobile: ${phone}
+Date: ${dateStr}`;
+
+  draftEl.textContent = aiDraftText;
+  btn.innerHTML = '✨ Generate Draft';
+  btn.disabled  = false;
+}
+
+function copyDraft() {
+  const text = document.getElementById('ai-draft-text').textContent;
+  navigator.clipboard.writeText(text).then(() => alert('Complaint letter copied!'));
+}
+
+// ── Department Info (client-side) ────────────────────────────────────────────
+function renderDeptInfo() {
+  const stateCode = document.getElementById('f-state').value;
+  const type      = document.getElementById('issue-type').value;
+  if (!stateCode || !type) return;
+
+  const sd   = STATE_DATA[stateCode];
+  const meta = ISSUE_META[type];
+  if (!sd || !meta) return;
+
+  const dept = sd[meta.deptKey] || {};
+
+  document.getElementById('dept-info-container').innerHTML = `
+    <div class="dept-box">
+      <h4>${meta.icon} ${meta.title} — ${sd.name} Department</h4>
+      <div class="dept-info-grid">
+        <div class="dept-info-item"><label>🏛️ Department</label><p>${dept.dept || 'N/A'}</p></div>
+        <div class="dept-info-item"><label>📞 Helpline</label><p>${dept.hl || 'N/A'}</p></div>
+        <div class="dept-info-item"><label>🌐 Portal</label><p>${dept.portal || 'N/A'}</p></div>
+        <div class="dept-info-item"><label>📞 CM Helpline</label><p>${sd.cmHelpline || 'N/A'}</p></div>
+        <div class="dept-info-item"><label>🏛️ Grievance Portal</label><p>${sd.grievancePortal || 'pgportal.gov.in'}</p></div>
+      </div>
+    </div>
+    <div class="national-box">
+      <h4>🇮🇳 National Escalation Portals</h4>
+      <p><b>CPGRAMS:</b> pgportal.gov.in &nbsp;|&nbsp; <b>Water:</b> 1916 &nbsp;|&nbsp; <b>Roads/NH:</b> 1033 | nhai.gov.in &nbsp;|&nbsp; <b>Electricity:</b> 1912 &nbsp;|&nbsp; <b>Swachh Bharat:</b> 1800-11-4477 &nbsp;|&nbsp; <b>UMANG App:</b> All state services</p>
+    </div>`;
+
+  const steps = PROCESS_STEPS[type] || [];
+  document.getElementById('process-steps-container').innerHTML =
+    `<div class="process-list">${steps.map((s, i) => `
+      <div class="process-step">
+        <div class="ps-num">${i + 1}</div>
+        <div class="ps-content"><h4>${s.title}</h4><p>${s.desc}</p></div>
+      </div>`).join('')}</div>`;
+}
+
+// ── Translation — MyMemory free API ─────────────────────────────────────────
+const LANG_NAMES = {en:'English',hi:'Hindi',bn:'Bengali',te:'Telugu',mr:'Marathi',ta:'Tamil',gu:'Gujarati',kn:'Kannada',ml:'Malayalam',pa:'Punjabi',or:'Odia',as:'Assamese',ur:'Urdu'};
+
+function selectLang(el, lang) {
+  document.querySelectorAll('.lang-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  selectedLang = lang;
+}
+
+async function translateComplaint() {
+  const btn = document.getElementById('translate-btn');
+  const out = document.getElementById('translated-output');
+  hideError('p4-error');
+
+  // Get text to translate: prefer AI draft, else build from form fields
+  let textToTranslate = document.getElementById('ai-draft-text').textContent.trim();
+  if (!textToTranslate || textToTranslate.startsWith('Click') || textToTranslate.startsWith('AI is')) {
+    // Build a simple summary from form fields
+    const stateCode = document.getElementById('f-state').value;
+    const stateName = STATE_DATA[stateCode]?.name || '';
+    const city      = document.getElementById('f-city').value.trim();
+    const issueType = document.getElementById('issue-type').value;
+    const userName  = document.getElementById('user-name').value.trim();
+    const location  = document.getElementById('location').value.trim();
+    const desc      = document.getElementById('issue-desc').value.trim();
+    const meta      = ISSUE_META[issueType] || {};
+    textToTranslate = `Complaint regarding ${meta.title || issueType} at ${location}, ${city}, ${stateName}. Complainant: ${userName}. Description: ${desc}`;
+  }
+
+  if (selectedLang === 'en') {
+    out.textContent = textToTranslate;
+    return;
+  }
+
+  btn.innerHTML = '<span class="spinner"></span>Translating...';
+  btn.disabled  = true;
+
+  // Chunk text if too long (MyMemory limit ~500 chars per request)
+  const chunks = [];
+  const maxLen = 450;
+  const words  = textToTranslate.split(' ');
+  let current  = '';
+  for (const word of words) {
+    if ((current + ' ' + word).trim().length > maxLen) {
+      if (current) chunks.push(current.trim());
+      current = word;
+    } else {
+      current = (current + ' ' + word).trim();
+    }
+  }
+  if (current) chunks.push(current.trim());
+
+  try {
+    const translations = [];
+    for (const chunk of chunks) {
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=en|${selectedLang}`;
+      const res  = await fetch(url);
+      const data = await res.json();
+      if (data.responseStatus === 200) {
+        translations.push(data.responseData.translatedText);
+      } else {
+        throw new Error(data.responseDetails || 'Translation failed');
+      }
+    }
+    out.textContent = translations.join(' ');
+  } catch (err) {
+    out.textContent = textToTranslate; // fallback: show English
+    showError('p4-error', `Translation to ${LANG_NAMES[selectedLang] || selectedLang} failed. Showing English. You can also use translate.google.com. (${err.message})`);
+  }
+
+  btn.innerHTML = '🌐 Translate Now';
+  btn.disabled  = false;
+}
+
+function copyTranslated() {
+  navigator.clipboard.writeText(document.getElementById('translated-output').textContent)
+    .then(() => alert('Translation copied!'));
+}
+
+// ── Review card ──────────────────────────────────────────────────────────────
+function renderReviewCard() {
+  const ICONS  = {pothole:'🕳️',water:'💧',traffic:'🚦',streetlight:'💡',garbage:'🗑️'};
+  const TITLES = {pothole:'Potholes & Road Damage',water:'Water Pipeline Issues',traffic:'Traffic Problems',streetlight:'Streetlight Failure',garbage:'Garbage / Waste Issue'};
+  const type   = document.getElementById('issue-type').value;
+  const stateEl = document.getElementById('f-state');
+  document.getElementById('review-card').innerHTML = `
+    <strong style="font-family:Sora,sans-serif;font-size:1.05rem;color:var(--navy);">${ICONS[type]||'📋'} ${TITLES[type]||'Civic Issue'}</strong><br><br>
+    <b>Complaint ID:</b> ${currentComplaintId}<br>
+    <b>State:</b> ${stateEl.options[stateEl.selectedIndex]?.text} &nbsp;|&nbsp;
+    <b>City:</b> ${document.getElementById('f-city').value}<br>
+    <b>Complainant:</b> ${document.getElementById('user-name').value} &nbsp;|&nbsp;
+    <b>Mobile:</b> ${document.getElementById('user-phone').value}<br>
+    <b>Location:</b> ${document.getElementById('location').value}<br>
+    <b>Description:</b> ${document.getElementById('issue-desc').value}`;
+}
+
+// ── Submit ────────────────────────────────────────────────────────────────────
+async function submitComplaint() {
+  hideError('p5-error');
+  if (!document.getElementById('consent').checked) {
+    showError('p5-error', 'Please confirm the declaration before submitting.');
+    return;
+  }
+  const btn = document.getElementById('submit-btn');
+  btn.innerHTML = '<span class="spinner"></span>Submitting...';
+  btn.disabled  = true;
+
+  await new Promise(r => setTimeout(r, 900));
+
+  document.getElementById('submit-view').style.display = 'none';
+  document.getElementById('success-banner').classList.add('visible');
+  document.getElementById('complaint-id-display').textContent = currentComplaintId;
+  document.getElementById('track-id-input').value = currentComplaintId;
+}
+
+// ── Tracking (seeded + local) ────────────────────────────────────────────────
+async function trackComplaint() {
+  const id  = document.getElementById('track-id-input').value.trim().toUpperCase();
+  const res = document.getElementById('track-result');
+  hideError('track-error');
+  res.classList.remove('visible');
+
+  if (!id) { showError('track-error', 'Please enter a Complaint ID.'); return; }
+
+  // Try seeded data first
+  const data = SEEDED_COMPLAINTS[id];
+  if (!data) {
+    showError('track-error', `Complaint ID "${id}" not found. Try: FBF-MH-2025-4821, FBF-TN-2025-3107, FBF-DL-2025-7743`);
+    return;
+  }
+
+  document.getElementById('tr-id').textContent       = data.complaintId;
+  document.getElementById('tr-title').textContent    = `${data.issueIcon} ${data.issueTitle}`;
+  document.getElementById('tr-location').textContent = `📍 ${data.location} · ${data.city}, ${data.stateName}`;
+  document.getElementById('tr-dept').textContent     = `🏛️ ${data.assignedDept} · 📞 ${data.deptHelpline}`;
+
+  const sb = document.getElementById('tr-status');
+  sb.textContent = data.status;
+  sb.className   = 'status-badge ' + (
+    data.status === 'Resolved'    ? 'status-resolved' :
+    data.status === 'Pending'     ? 'status-pending'  : 'status-progress'
+  );
+
+  document.getElementById('tr-timeline').innerHTML = data.timeline.map(t => `
+    <div class="tl-item">
+      <div class="tl-line"></div>
+      <div class="tl-dot ${t.done ? 'done' : t.active ? 'active' : ''}"></div>
+      <div class="tl-content">
+        <h4>${t.label}</h4>
+        <p>${t.note || ''}</p>
+      </div>
+    </div>`).join('');
+
+  res.classList.add('visible');
+  res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ── Reset form ────────────────────────────────────────────────────────────────
+function resetForm() {
+  document.querySelectorAll('#panel-1 input, #panel-1 select, #panel-1 textarea').forEach(el => el.value = '');
+  document.getElementById('user-email').value = '';
+  document.getElementById('consent').checked = false;
+  document.getElementById('ai-draft-text').textContent = 'Click "Generate Draft" to create your AI-powered complaint letter...';
+  document.getElementById('translated-output').textContent = 'Select a language and click Translate.';
+  document.getElementById('submit-view').style.display = 'block';
+  document.getElementById('success-banner').classList.remove('visible');
+  document.getElementById('submit-btn').innerHTML = '🚀 Submit Complaint';
+  document.getElementById('submit-btn').disabled = false;
+  selectedCategory = '';
+  currentComplaintId = '';
+  aiDraftText = '';
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.lang-chip').forEach((c, i) => c.classList.toggle('active', i === 0));
+  selectedLang = 'en';
+  goToPanel(1);
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+document.getElementById('track-id-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') trackComplaint();
+});
+
+initStateDropdowns();
+</script>
+</body>
+</html>
